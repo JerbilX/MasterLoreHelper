@@ -64,9 +64,16 @@ Se activa ante preguntas como *"¿dónde está X?"*, *"¿qué sabe Y de Z?"*, *"
 2. **Aplicar filtro de compartimentación (IC vs. OOC):**
    - Ante *"¿qué sabe Y de Z?"*, responder **únicamente** con datos a los que `Y` tiene acceso real según su facción, presencia en escena o entradas explícitas en `Conocimiento`.
    - Los datos marcados con `visibilidad: faccion:<slug>` o `restringido` **no se atribuyen** a personajes fuera de ese círculo. Si el usuario pregunta en OOC (como director/autor), se aclara quién sabe el secreto y quién no.
-3. **Citar fuentes exactas:**
+   - El filtro aplica a toda la salida: respuesta principal, resumen de contexto e hilos sugeridos.
+3. **Respuesta principal por defecto (resumida):**
+   - Entregar una respuesta **fiel, completa y resumida**, sin inventar datos; cubrir la información relevante sin alterar hechos.
+   - **Detalle íntegro solo a pedido:** entregar la versión completa o sin resumir únicamente cuando el usuario lo solicite explícitamente.
+4. **Citar fuentes exactas:**
    - Incluir enlaces Markdown a las notas exactas del vault y aclarar el estado epistémico (`aprobado`, `en-prueba`, `propuesta`, `pendiente`) de cada afirmación relevante.
-4. **Proponer continuidad coherente:**
+5. **Resumen de contexto e hilos a investigar:**
+   - Añadir un bloque breve de contexto que destaque puntos narrativos relacionados, cabos sueltos o preguntas adicionales relevantes para profundizar más allá de la consulta inicial.
+   - Mantener este bloque y los hilos sugeridos dentro de la compartimentación y sin inventar datos.
+6. **Proponer continuidad coherente:**
    - Sugerir 2–3 caminos posibles que respeten el canon, los secretos vigentes y las motivaciones reales de cada personaje involucrado, marcándolos como `propuesta`.
 
 ---
