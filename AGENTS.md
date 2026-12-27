@@ -5,6 +5,7 @@ Reglas operativas para asistentes de IA y colaboradores dentro de **MasterLoreHe
 ## 1. Propósito y Frontera
 
 - Este repositorio es **público** y contiene **únicamente** el skill `master-lore-helper` (`skills/master-lore-helper/`), sus referencias, convenciones y ejemplos de calibración.
+- El skill se **usa y desarrolla exclusivamente desde este proyecto** (no se enlaza globalmente). Al usarlo, el contenido narrativo se escribe en el vault externo configurado; los cambios de comportamiento del skill se guardan aquí.
 - **Nunca** commitear rutas locales personales, nombres de usuario del sistema operativo, credenciales ni archivos de configuración local (`.master-lore-vault`).
 - Los datos narrativos reales de una campaña viven en un **vault Markdown externo** configurado mediante `MASTER_LORE_VAULT`, `~/.config/master-lore-helper/vault` o `.master-lore-vault`.
 

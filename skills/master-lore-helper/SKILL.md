@@ -45,7 +45,8 @@ Se activa cuando el usuario cuenta qué pasó en una sesión, dicta lore fundaci
    - **No inventar nunca** valores faltantes; marcarlos explícitamente como `pendiente`.
 4. **Actualizar navegación:**
    - Verificar que `<vault>/INDEX.md` enlace las secciones principales (`Cronicas/`, `Mundo/Cronologia.md`, etc.) sin romper enlaces existentes.
-5. **Resumen breve al usuario:**
+5. **Auto-commit y resumen breve al usuario:**
+   - Si `<vault>` es un repositorio Git, **commitear automáticamente** los cambios narrativos realizados con un mensaje claro (y no dejar cambios sueltos sin registrar).
    - Informar qué se archivó, qué entidades se crearon/actualizaron, qué secretos quedaron compartimentados y qué datos quedaron `pendiente`.
 
 ---
@@ -78,3 +79,4 @@ Se activa cuando una misión o arco avanza, cambia de plan o se resuelve en rol.
    - Estado de facciones, locaciones u objetos afectados.
 4. Añadir el evento a `<vault>/Mundo/Cronologia.md` enlazando la crónica y el arco.
 5. Verificar que ningún enlace interno quede roto.
+6. Si `<vault>` es un repositorio Git, **commitear automáticamente** los cambios narrativos realizados.
