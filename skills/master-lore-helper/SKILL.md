@@ -18,6 +18,18 @@ Antes de leer o escribir lore, resolver `<vault>` en este orden:
 
 **Nunca** guardar rutas personales ni datos narrativos privados dentro del repositorio de tooling `MasterLoreHelper`.
 
+### 0.1 Resolución de Sesiones Externas (Opcional)
+
+La carpeta externa de sesiones (`<sessions>`) es **opcional** y se resuelve de forma análoga a `<vault>`:
+
+1. Variable de entorno `MASTER_LORE_SESSIONS`.
+2. Archivo local no versionado: `.master-lore-sessions` en el workspace actual o `~/.config/master-lore-helper/sessions`.
+3. Si ninguno aplica, **no es error ni bloquea el uso normal del vault**; solo preguntar la ruta si el usuario pide listar sesiones externas.
+
+Reglas de uso de `<sessions>`:
+- **Listado estrictamente bajo demanda:** escanear `<sessions>` únicamente cuando el usuario lo solicite explícitamente; nunca escanear al iniciar ni periódicamente.
+- **Selección manual explícita:** antes de ingresar cualquier archivo de `<sessions>` como `raw`, el usuario debe elegir manualmente el archivo; nunca ingerir archivos automáticamente. Ver [references/raw-contract.md](references/raw-contract.md).
+
 Antes de modificar archivos en `<vault>`, consultar:
 - [references/vault-layout.md](references/vault-layout.md) — estructura de carpetas y fichas mínimas.
 - [references/extraction-rules.md](references/extraction-rules.md) — estados epistémicos, compartimentación de secretos y reglas de extracción.
