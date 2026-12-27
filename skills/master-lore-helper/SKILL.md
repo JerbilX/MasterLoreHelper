@@ -1,0 +1,80 @@
+---
+name: master-lore-helper
+description: Ingesta, extracción estructurada, consulta con continuidad narrativa y actualización de arcos sobre un vault Markdown de roleplay (cero fricción para el usuario, estados epistémicos estrictos y compartimentación de secretos por facción/personaje).
+---
+
+# Master Lore Helper
+
+Skill para gestionar un **vault de lore y roleplay en Markdown** sin obligar al usuario a pensar en plantillas, carpetas ni sintaxis. El usuario cuenta la historia libremente o pega logs de chat; el skill archiva el texto completo, extrae entidades/hechos, enlaza todo y mantiene coherencia entre sesiones.
+
+## 0. Resolución del Vault (Obligatorio al iniciar)
+
+Antes de leer o escribir lore, resolver `<vault>` en este orden:
+
+1. Variable de entorno `MASTER_LORE_VAULT`.
+2. Archivo local no versionado: `.master-lore-vault` en el workspace actual o `~/.config/master-lore-helper/vault`.
+3. El directorio de trabajo actual, si contiene `INDEX.md` (con estructura de vault).
+4. Si ninguno aplica, preguntar al usuario la ruta del vault una sola vez.
+
+**Nunca** guardar rutas personales ni datos narrativos privados dentro del repositorio de tooling `MasterLoreHelper`.
+
+Antes de modificar archivos en `<vault>`, consultar:
+- [references/vault-layout.md](references/vault-layout.md) — estructura de carpetas y fichas mínimas.
+- [references/extraction-rules.md](references/extraction-rules.md) — estados epistémicos, compartimentación de secretos y reglas de extracción.
+
+---
+
+## 1. Flujo A — Ingesta y Extracción Automática
+
+Se activa cuando el usuario cuenta qué pasó en una sesión, dicta lore fundacional, propone una misión/idea o pega logs de chat de rol.
+
+1. **Archivar el relato completo (respaldo histórico):**
+   - Guardar la narrativa o log íntegro en `<vault>/Cronicas/YYYY-MM-DD-<slug>.md` sin recortar diálogos ni detalles.
+   - Si el insumo proviene de `<vault>/Ideas.md`, conservar el enlace a esa fuente y actualizarla solo si el usuario pide corregir o promover una idea.
+2. **Extraer entidades y hechos (sin inventar datos):**
+   - **Personajes:** distinguir `pj-propio`, `pj-externo` (otro jugador) o `npc`. Extraer nombre, alias, rol, facción, ubicación actual, estado vital/narrativo y qué sabe / qué no sabe.
+   - **Facciones / Organizaciones:** nombre, tipo (gremio, rama, fachada, cartel), base de operaciones, miembros conocidos y política de secreto/visibilidad.
+   - **Locaciones:** nombre, región/zona, sub-áreas, accesos, detalles de entorno y personajes presentes.
+   - **Objetos y Patrones:** objetos clave, rituales, notas, pistas o patrones recurrentes.
+   - **Relaciones:** vínculos explícitos con enlaces Markdown relativos (`[Nombre](../Personajes/slug.md)`).
+   - **Arcos / Misiones:** objetivo, trasfondo, estado (`propuesta`, `en-prueba`, `activo`, `resuelto`, `cancelado`) e implicados.
+   - **Cronología:** agregar hitos confirmados a `<vault>/Mundo/Cronologia.md` con enlace a la crónica y/o arco.
+3. **Respetar estados epistémicos y correcciones:**
+   - Usar exactamente: `aprobado` (canon), `en-prueba`, `propuesta`, `pendiente`.
+   - Si el usuario corrige un dato previo (nombre, ubicación, ritual, pertenencia), **actualizar todas las fichas afectadas** y dejar una breve nota en el historial de cambios/correcciones de la entidad o crónica correspondiente.
+   - **No inventar nunca** valores faltantes; marcarlos explícitamente como `pendiente`.
+4. **Actualizar navegación:**
+   - Verificar que `<vault>/INDEX.md` enlace las secciones principales (`Cronicas/`, `Mundo/Cronologia.md`, etc.) sin romper enlaces existentes.
+5. **Resumen breve al usuario:**
+   - Informar qué se archivó, qué entidades se crearon/actualizaron, qué secretos quedaron compartimentados y qué datos quedaron `pendiente`.
+
+---
+
+## 2. Flujo B — Consulta y Continuidad Narrativa
+
+Se activa ante preguntas como *"¿dónde está X?"*, *"¿qué sabe Y de Z?"*, *"¿qué pasó con tal arco?"* o *"proponeme cómo seguir"*.
+
+1. **Buscar en `<vault>`** (`Mundo/`, `Cronicas/`, `Ideas.md`, `INDEX.md`).
+2. **Aplicar filtro de compartimentación (IC vs. OOC):**
+   - Ante *"¿qué sabe Y de Z?"*, responder **únicamente** con datos a los que `Y` tiene acceso real según su facción, presencia en escena o entradas explícitas en `Conocimiento`.
+   - Los datos marcados con `visibilidad: faccion:<slug>` o `restringido` **no se atribuyen** a personajes fuera de ese círculo. Si el usuario pregunta en OOC (como director/autor), se aclara quién sabe el secreto y quién no.
+3. **Citar fuentes exactas:**
+   - Incluir enlaces Markdown a las notas exactas del vault y aclarar el estado epistémico (`aprobado`, `en-prueba`, `propuesta`, `pendiente`) de cada afirmación relevante.
+4. **Proponer continuidad coherente:**
+   - Sugerir 2–3 caminos posibles que respeten el canon, los secretos vigentes y las motivaciones reales de cada personaje involucrado, marcándolos como `propuesta`.
+
+---
+
+## 3. Flujo C — Actualización de Arcos y Estado del Mundo
+
+Se activa cuando una misión o arco avanza, cambia de plan o se resuelve en rol.
+
+1. Registrar el relato de resolución en `<vault>/Cronicas/YYYY-MM-DD-<slug>.md`.
+2. Actualizar `<vault>/Mundo/Arcos/<arco>.md` (nuevo estado, resumen de resolución y consecuencias).
+3. Propagar los cambios a cada entidad afectada:
+   - Muerte, captura, huida o cambio de ubicación de personajes.
+   - Cambio de facción, alias o estatus (ej.: ex-miembro que pasa a mercenario).
+   - **Actualización de conocimiento:** quién aprendió qué nuevo dato o secreto (y quién sigue sin saberlo).
+   - Estado de facciones, locaciones u objetos afectados.
+4. Añadir el evento a `<vault>/Mundo/Cronologia.md` enlazando la crónica y el arco.
+5. Verificar que ningún enlace interno quede roto.

@@ -1,0 +1,10 @@
+# Configuración local del vault (no versionar rutas personales)
+.master-lore-vault
+.env
+.env.*
+
+# Archivos de editor / sistema
+.DS_Store
+*.swp
+*~
+.obsidian/
