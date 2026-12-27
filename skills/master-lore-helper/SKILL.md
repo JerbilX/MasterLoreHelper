@@ -28,10 +28,14 @@ Antes de modificar archivos en `<vault>`, consultar:
 
 Se activa cuando el usuario cuenta qué pasó en una sesión, dicta lore fundacional, propone una misión/idea o pega logs de chat de rol.
 
-1. **Archivar el relato completo (respaldo histórico):**
+1. **Stage raw inmutable (solo texto directo en chat):**
+   - Antes de extraer entidades, guardar el texto directo recibido en chat (relato, dictado o log pegado) íntegro y literal en `<vault>/Raw/a-procesar/YYYY-MM-DD-<slug>.md`, sin frontmatter ni ediciones.
+   - Al finalizar el procesamiento (tras archivar la crónica y actualizar `Mundo/`), **mover** el archivo a `<vault>/Raw/procesado/YYYY-MM-DD-<slug>.md` conservando su contenido original sin alterarlo; nunca editarlo, borrarlo ni sobrescribirlo. Ver [references/vault-layout.md](references/vault-layout.md).
+   - Los insumos ya persistidos en el vault (ej. `Cronicas/` o `Ideas.md`) no se duplican en `Raw/`.
+2. **Archivar el relato completo (respaldo histórico legible):**
    - Guardar la narrativa o log íntegro en `<vault>/Cronicas/YYYY-MM-DD-<slug>.md` sin recortar diálogos ni detalles.
    - Si el insumo proviene de `<vault>/Ideas.md`, conservar el enlace a esa fuente y actualizarla solo si el usuario pide corregir o promover una idea.
-2. **Extraer entidades y hechos (sin inventar datos):**
+3. **Extraer entidades y hechos (sin inventar datos):**
    - **Personajes:** distinguir `pj-propio`, `pj-externo` (otro jugador) o `npc`. Extraer nombre, alias, rol, facción, ubicación actual, estado vital/narrativo y qué sabe / qué no sabe.
    - **Facciones / Organizaciones:** nombre, tipo (gremio, rama, fachada, cartel), base de operaciones, miembros conocidos y política de secreto/visibilidad.
    - **Locaciones:** nombre, región/zona, sub-áreas, accesos, detalles de entorno y personajes presentes.
@@ -39,7 +43,7 @@ Se activa cuando el usuario cuenta qué pasó en una sesión, dicta lore fundaci
    - **Relaciones:** vínculos explícitos con enlaces Markdown relativos (`[Nombre](../Personajes/slug.md)`).
    - **Arcos / Misiones:** objetivo, trasfondo, estado (`propuesta`, `en-prueba`, `activo`, `resuelto`, `cancelado`) e implicados.
    - **Cronología:** agregar hitos confirmados a `<vault>/Mundo/Cronologia.md` con enlace a la crónica y/o arco.
-3. **Respetar estados epistémicos, correcciones y contradicciones:**
+4. **Respetar estados epistémicos, correcciones y contradicciones:**
    - Usar exactamente: `aprobado` (canon), `en-prueba`, `propuesta`, `pendiente`.
    - **Corrección explícita:** si el usuario indica que un dato previo es erróneo y da el valor correcto, **actualizar todas las fichas afectadas** y dejar una breve nota en el historial de cambios/correcciones de la entidad o crónica correspondiente.
    - **Contradicción implícita:** si información nueva choca con un dato registrado sin que el usuario declare una corrección (ver [references/extraction-rules.md](references/extraction-rules.md)), **no asumir ni sobrescribir**; aplicar este protocolo antes de modificar fichas:
@@ -48,9 +52,9 @@ Se activa cuando el usuario cuenta qué pasó en una sesión, dicta lore fundaci
      3. Exponer con claridad el dato existente (valor, fuente y estado epistémico) frente al dato nuevo (valor y fuente).
      4. Preguntar al usuario cómo resolver el conflicto antes de modificar fichas (ej.: corregir canon, mantener el dato previo, marcar como `pendiente`/en disputa o registrar como versión/rumor IC).
    - **No inventar nunca** valores faltantes; marcarlos explícitamente como `pendiente`.
-4. **Actualizar navegación:**
+5. **Actualizar navegación:**
    - Verificar que `<vault>/INDEX.md` enlace las secciones principales (`Cronicas/`, `Mundo/Cronologia.md`, etc.) sin romper enlaces existentes.
-5. **Auto-commit y resumen breve al usuario:**
+6. **Auto-commit y resumen breve al usuario:**
    - Si `<vault>` es un repositorio Git, **commitear automáticamente** los cambios narrativos realizados con un mensaje claro (y no dejar cambios sueltos sin registrar).
    - Informar qué se archivó, qué entidades se crearon/actualizaron, qué secretos quedaron compartimentados y qué datos quedaron `pendiente`.
 
