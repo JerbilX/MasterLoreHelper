@@ -41,7 +41,86 @@ Reglas de metadatos:
 - Ambos tipos de insumo (texto directo en chat e insumo de adaptador externo) comparten la inmutabilidad del cuerpo y el ciclo `a-procesar/` → `procesado/`.
 - Un insumo ya persistido en el vault (ej.: `Cronicas/` o `Ideas.md`) no se duplica en `Raw/`.
 
-## 5. Ejemplo Neutro
+## 5. Testigo por Sesión (`raw-witness.md`)
+
+Cada sesión de la carpeta externa de sesiones (`<sessions>`) puede tener un **archivo testigo** que registra qué archivos de esa sesión fueron tomados como `raw` y cuáles no, sin duplicar ni reemplazar la inmutabilidad de `<vault>/Raw/`.
+
+### Ubicación y Naming
+
+- Ruta fija: `<sessions>/<sesion>/raw-witness.md`.
+- Un testigo por carpeta de sesión; `<sesion>` en `kebab-case` ASCII, consistente con el identificador usado en el frontmatter (`sesion`).
+- El testigo es metadato de control: **nunca** se ingiere como insumo `raw` ni se copia al vault.
+- Si la sesión no tiene testigo, no crearlo ni suponer su contenido; crearlo solo tras una ingesta manual confirmada por el usuario (ver [SKILL.md](../SKILL.md)).
+
+### Esquema Mínimo
+
+Frontmatter YAML:
+
+| Clave | Obligatoria | Descripción |
+| :--- | :--- | :--- |
+| `tipo` | Sí | Valor fijo `raw-witness`. |
+| `sesion` | Sí | Identificador de la sesión en `kebab-case`; si se desconoce, `pendiente`. |
+| `actualizado` | Sí | Fecha `YYYY-MM-DD` o timestamp ISO 8601 de la última actualización; si no aplica o se desconoce, `pendiente`. |
+
+Cuerpo Markdown con dos listas explícitas (tablas estructuradas):
+
+1. **Archivos tomados como `raw`:**
+
+   | Columna | Obligatoria | Descripción |
+   | :--- | :--- | :--- |
+   | `archivo` | Sí | Nombre o ruta relativa dentro de `<sessions>/<sesion>/`. |
+   | `referencia` / `hash` | No | Referencia externa o checksum (`sha256:<hex>`); usar `pendiente` si no se conoce, nunca inventar. |
+   | `estado` | Sí | `a-procesar` o `procesado`. |
+   | `destino` | Sí | Ruta en el vault: `Raw/a-procesar/...` o `Raw/procesado/...`. |
+
+2. **Archivos no tomados:**
+
+   | Columna | Obligatoria | Descripción |
+   | :--- | :--- | :--- |
+   | `archivo` | Sí | Nombre o ruta relativa dentro de `<sessions>/<sesion>/`. |
+   | `estado` | Sí | `pendiente` o `descartado`. |
+   | `motivo` | No | Motivo explícito de no tomarlo o de dejarlo pendiente. |
+
+Reglas de registro:
+
+- Registrar solo hechos confirmados; cualquier dato faltante (fecha, hash, sesión, motivo) se marca `pendiente`.
+- Al mover un `raw` de `Raw/a-procesar/` a `Raw/procesado/`, actualizar su fila (`estado` y `destino`) sin borrar el registro.
+- No listar el propio `raw-witness.md` en ninguna de las dos listas.
+
+### Invariantes ante Cambios en la Carpeta Externa
+
+- **Archivo nuevo:** presente en `<sessions>/<sesion>/` pero ausente del testigo → tratarlo como `pendiente`, nunca ingerirlo automáticamente; requiere selección y confirmación manual del usuario.
+- **Archivo faltante:** registrado en el testigo pero ya no presente en `<sessions>/<sesion>/` → no borrar la fila ni el registro; reportar la diferencia y preguntar al usuario.
+- **Archivo modificado:** registrado con un `hash` que ya no coincide con el archivo actual → no asumir re-ingesta automática ni sobrescribir `Raw/`; reportar la diferencia y preguntar al usuario.
+- Toda diferencia entre el testigo y la carpeta externa se expone antes de mutar el vault; nunca se resuelve por suposición.
+
+### Ejemplo Neutro de Testigo
+
+```markdown
+---
+tipo: raw-witness
+sesion: sesion-ejemplo-01
+actualizado: 2026-01-15
+---
+
+# Testigo Raw — sesion-ejemplo-01
+
+## Archivos tomados como raw
+
+| archivo | referencia / hash | estado | destino |
+| :--- | :--- | :--- | :--- |
+| log-chat.md | sha256:<hex-del-origen> | procesado | Raw/procesado/2026-01-15-sesion-ejemplo-01.md |
+| resumen-visual.md | pendiente | a-procesar | Raw/a-procesar/2026-01-16-escena-ejemplo.md |
+
+## Archivos no tomados
+
+| archivo | estado | motivo |
+| :--- | :--- | :--- |
+| notas-sueltas.md | pendiente | Sin confirmación explícita del usuario |
+| borrador-descartado.md | descartado | Duplicado de una crónica ya archivada |
+```
+
+## 6. Ejemplo Neutro
 
 ```markdown
 ---

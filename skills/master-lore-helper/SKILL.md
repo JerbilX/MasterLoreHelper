@@ -29,6 +29,8 @@ La carpeta externa de sesiones (`<sessions>`) es **opcional** y se resuelve de f
 Reglas de uso de `<sessions>`:
 - **Listado estrictamente bajo demanda:** escanear `<sessions>` únicamente cuando el usuario lo solicite explícitamente; nunca escanear al iniciar ni periódicamente.
 - **Selección manual explícita:** antes de ingresar cualquier archivo de `<sessions>` como `raw`, el usuario debe elegir manualmente el archivo; nunca ingerir archivos automáticamente. Ver [references/raw-contract.md](references/raw-contract.md).
+- **Testigo por sesión (`raw-witness.md`):** cada sesión puede tener `<sessions>/<sesion>/raw-witness.md` (ver [references/raw-contract.md](references/raw-contract.md)). Se lee **solo al listar o revisar archivos bajo demanda explícita** y únicamente si existe; nunca al iniciar ni por escaneo periódico. Al leerlo, contrastarlo con la carpeta de la sesión y reportar sin mutar el vault: archivos nuevos como `pendiente`, faltantes registrados sin borrar el registro, y modificados (hash distinto) sin asumir re-ingesta ni sobrescribir `Raw/`.
+- **Creación y actualización del testigo:** crear o actualizar `<sessions>/<sesion>/raw-witness.md` **solo tras una ingesta confirmada manualmente por el usuario**, registrando los archivos tomados (estado `a-procesar`/`procesado` y destino en el vault) y los no tomados (`pendiente`/`descartado` con motivo opcional). Cualquier dato desconocido se marca `pendiente`; nunca inventar fechas, hashes, sesiones ni motivos. El testigo nunca se ingiere como `raw`.
 
 Antes de modificar archivos en `<vault>`, consultar:
 - [references/vault-layout.md](references/vault-layout.md) — estructura de carpetas y fichas mínimas.
@@ -44,6 +46,7 @@ Se activa cuando el usuario cuenta qué pasó en una sesión, dicta lore fundaci
 1. **Stage raw inmutable:**
    - Antes de extraer entidades, guardar el texto directo recibido en chat (relato, dictado o log pegado) íntegro y literal en `<vault>/Raw/a-procesar/YYYY-MM-DD-<slug>.md`, sin frontmatter ni ediciones.
    - Los insumos entregados por adaptadores externos (logs de chat, análisis visual, video) siguen el contrato de [references/raw-contract.md](references/raw-contract.md) y mantienen su cuerpo igualmente inmutable.
+   - Si el insumo proviene de `<sessions>`: aplicar las reglas del testigo definidas en la sección `0.1` y en [references/raw-contract.md](references/raw-contract.md); al mover el `raw` a `Raw/procesado/`, actualizar `estado` y `destino` de su fila sin borrar el registro.
    - Al finalizar el procesamiento (tras archivar la crónica y actualizar `Mundo/`), **mover** el archivo a `<vault>/Raw/procesado/YYYY-MM-DD-<slug>.md` conservando su contenido original sin alterarlo; nunca editarlo, borrarlo ni sobrescribirlo. Ver [references/vault-layout.md](references/vault-layout.md).
    - Los insumos ya persistidos en el vault (ej. `Cronicas/` o `Ideas.md`) no se duplican en `Raw/`.
 2. **Archivar el relato completo (respaldo histórico legible):**
