@@ -21,6 +21,7 @@ Antes de leer o escribir lore, resolver `<vault>` en este orden:
 Antes de modificar archivos en `<vault>`, consultar:
 - [references/vault-layout.md](references/vault-layout.md) — estructura de carpetas y fichas mínimas.
 - [references/extraction-rules.md](references/extraction-rules.md) — estados epistémicos, compartimentación de secretos y reglas de extracción.
+- [references/raw-contract.md](references/raw-contract.md) — metadatos mínimos para insumos `raw` de adaptadores externos.
 
 ---
 
@@ -28,8 +29,9 @@ Antes de modificar archivos en `<vault>`, consultar:
 
 Se activa cuando el usuario cuenta qué pasó en una sesión, dicta lore fundacional, propone una misión/idea o pega logs de chat de rol.
 
-1. **Stage raw inmutable (solo texto directo en chat):**
+1. **Stage raw inmutable:**
    - Antes de extraer entidades, guardar el texto directo recibido en chat (relato, dictado o log pegado) íntegro y literal en `<vault>/Raw/a-procesar/YYYY-MM-DD-<slug>.md`, sin frontmatter ni ediciones.
+   - Los insumos entregados por adaptadores externos (logs de chat, análisis visual, video) siguen el contrato de [references/raw-contract.md](references/raw-contract.md) y mantienen su cuerpo igualmente inmutable.
    - Al finalizar el procesamiento (tras archivar la crónica y actualizar `Mundo/`), **mover** el archivo a `<vault>/Raw/procesado/YYYY-MM-DD-<slug>.md` conservando su contenido original sin alterarlo; nunca editarlo, borrarlo ni sobrescribirlo. Ver [references/vault-layout.md](references/vault-layout.md).
    - Los insumos ya persistidos en el vault (ej. `Cronicas/` o `Ideas.md`) no se duplican en `Raw/`.
 2. **Archivar el relato completo (respaldo histórico legible):**

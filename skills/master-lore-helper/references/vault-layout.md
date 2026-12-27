@@ -28,11 +28,11 @@ Convención mínima para cualquier vault Markdown operado por `master-lore-helpe
 
 ## Staging Raw (`Raw/`)
 
-Carpeta de tránsito para insumos crudos aportados directamente en chat (relatos, dictados o logs pegados) antes de extraer entidades.
+Carpeta de tránsito para insumos crudos (texto directo en chat o entregas de adaptadores externos; ver [raw-contract.md](raw-contract.md)) antes de extraer entidades.
 
 - **Flujo:** todo insumo directo se guarda primero en `Raw/a-procesar/YYYY-MM-DD-<slug>.md`; al terminar el procesamiento se **mueve** a `Raw/procesado/YYYY-MM-DD-<slug>.md`. Los insumos ya persistidos en el vault (ej. `Cronicas/` o `Ideas.md`) no se duplican en `Raw/`.
 - **Naming:** el mismo que la crónica (`YYYY-MM-DD-<slug>.md`, `kebab-case` ASCII sin tildes ni espacios). Si un nombre ya existe en el destino, desambiguar con sufijo `-2`, `-3`, etc.
-- **Inmutabilidad:** el archivo crudo conserva el texto original íntegro y literal, sin frontmatter, ediciones, resúmenes ni recortes. Solo se permite moverlo entre `a-procesar/` y `procesado/`; correcciones y ampliaciones se registran en `Cronicas/` y `Mundo/`, nunca en `Raw/`. No borrar ni sobrescribir archivos crudos.
+- **Inmutabilidad:** el cuerpo del archivo crudo conserva el texto original íntegro y literal, sin ediciones, resúmenes ni recortes. El texto directo en chat se guarda sin frontmatter; los insumos de adaptadores externos usan el frontmatter mínimo de [raw-contract.md](raw-contract.md). Solo se permite moverlo entre `a-procesar/` y `procesado/`; correcciones y ampliaciones se registran en `Cronicas/` y `Mundo/`, nunca en `Raw/`. No borrar ni sobrescribir archivos crudos.
 
 ## Naming
 
