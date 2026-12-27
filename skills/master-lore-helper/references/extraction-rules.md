@@ -25,8 +25,11 @@ Un vault de roleplay almacena la **verdad del mundo (OOC)**, pero los personajes
   1. Pertenece a la facción/círculo autorizado en el canon, **o**
   2. El relato/crónica dice explícitamente que lo presenció, investigó o se lo contaron.
 - **Respuestas de consulta:**
+  - Por defecto, respuesta **fiel, completa y resumida**, con citas exactas y estado epistémico; el detalle íntegro o sin resumir se entrega solo si el usuario lo pide explícitamente.
+  - Añadir un breve **resumen de contexto e hilos a investigar** (puntos narrativos, cabos sueltos o preguntas adicionales relevantes).
   - Si preguntan *"¿qué sabe X de Y?"*, responder filtrando estrictamente el conocimiento IC de `X`.
   - Si preguntan en OOC por diseño narrativo, separar con claridad **Verdad del mundo (OOC)** vs. **Quién lo sabe (IC)**.
+  - El filtro de compartimentación aplica a la respuesta principal, al resumen de contexto y a los hilos sugeridos: nunca atribuir secretos a personajes fuera del círculo autorizado.
 
 ## 3. Categorías de Personaje y Alias
 
