@@ -19,7 +19,8 @@ MasterLoreHelper/
         ├── SKILL.md
         ├── references/
         │   ├── vault-layout.md
-        │   └── extraction-rules.md
+        │   ├── extraction-rules.md
+        │   └── raw-contract.md
         └── examples/
             └── fort-arand-canon.md
 ```
@@ -38,6 +39,24 @@ Ejemplo rápido (en tu máquina, sin commitear rutas personales):
 ```bash
 mkdir -p ~/.config/master-lore-helper
 echo "/ruta/a/tu/vault-de-rp" > ~/.config/master-lore-helper/vault
+```
+
+## Conexión con una carpeta externa de sesiones (opcional)
+
+El skill puede resolver una carpeta externa de sesiones (`<sessions>`) de forma opcional, sin bloquear el uso normal del vault:
+
+1. Variable de entorno `MASTER_LORE_SESSIONS`.
+2. Archivo local **no versionado**: `.master-lore-sessions` en el workspace actual o `~/.config/master-lore-helper/sessions`.
+3. Si ninguno aplica, solo se pregunta la ruta cuando el usuario pide listar sesiones externas.
+
+El listado es **estrictamente bajo demanda** y la ingesta de cualquier archivo como `raw` requiere **selección manual explícita** del usuario.
+
+Ejemplo rápido (sin commitear rutas personales):
+
+```bash
+export MASTER_LORE_SESSIONS="/ruta/a/tu/carpeta-de-sesiones"
+# o bien:
+echo "/ruta/a/tu/carpeta-de-sesiones" > ~/.config/master-lore-helper/sessions
 ```
 
 ## Flujo de trabajo del repositorio
