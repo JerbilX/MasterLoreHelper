@@ -35,11 +35,18 @@ Un vault de roleplay almacena la **verdad del mundo (OOC)**, pero los personajes
 - **`npc`:** Personaje no jugador. Usar ficha liviana.
 - **Alias:** Si un personaje usa identidad encubierta (ej.: `Bentaan` ↔ `Quintus Valerius`), usar un único archivo para la persona e incluir ambos nombres en `alias: [...]`, documentando qué círculo conoce cada identidad.
 
-## 4. Manejo de Correcciones de Canon
+## 4. Manejo de Correcciones y Contradicciones de Canon
 
-Cuando el usuario corrige un dato ya registrado (ej.: cambio de nombre, ubicación, detalle de un ritual o pertenencia a una facción):
+Distinguir siempre dos casos:
 
-1. Aplicar la corrección como `aprobado` en **todos** los archivos afectados (`Personajes/`, `Facciones/`, `Locaciones/`, `Objetos-y-Patrones/`, `Arcos/`, `Cronologia.md`).
-2. Renombrar archivos si el nombre canónico cambió y actualizar todos los enlaces entrantes.
-3. Registrar una nota breve en la crónica o en la sección **Fuentes / Correcciones** para conservar trazabilidad.
-4. No reintroducir el dato antiguo al proponer continuidad.
+- **Corrección explícita:** el usuario afirma que un dato registrado es erróneo y proporciona el valor correcto (ej.: cambio de nombre, ubicación, detalle de un ritual o pertenencia a una facción).
+  1. Aplicar la corrección como `aprobado` en **todos** los archivos afectados (`Personajes/`, `Facciones/`, `Locaciones/`, `Objetos-y-Patrones/`, `Arcos/`, `Cronologia.md`).
+  2. Renombrar archivos si el nombre canónico cambió y actualizar todos los enlaces entrantes.
+  3. Registrar una nota breve en la crónica o en la sección **Fuentes / Correcciones** para conservar trazabilidad.
+  4. No reintroducir el dato antiguo al proponer continuidad.
+
+- **Contradicción implícita:** información nueva del relato o log choca con un dato ya registrado sin que el usuario declare una corrección (ej.: un personaje aparece en una ubicación distinta a la ficha, una fecha incompatible o una pertenencia diferente).
+  - No es una corrección: **no asumir** qué valor prevalece, **no sobrescribir** fichas ni elegir entre versiones.
+  - Conservar el insumo íntegro en la crónica y frenar la actualización del dato en conflicto en las fichas de `Mundo/`.
+  - Exponer el dato existente (valor, fuente y estado epistémico) frente al dato nuevo (valor y fuente) y preguntar al usuario cómo resolver el conflicto antes de modificar fichas (ej.: corregir canon, mantener el dato previo, marcar como `pendiente`/en disputa o registrar como versión/rumor IC).
+  - Ver protocolo en [../SKILL.md](../SKILL.md) (Flujo A).

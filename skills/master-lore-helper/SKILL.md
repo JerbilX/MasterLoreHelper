@@ -39,9 +39,14 @@ Se activa cuando el usuario cuenta qué pasó en una sesión, dicta lore fundaci
    - **Relaciones:** vínculos explícitos con enlaces Markdown relativos (`[Nombre](../Personajes/slug.md)`).
    - **Arcos / Misiones:** objetivo, trasfondo, estado (`propuesta`, `en-prueba`, `activo`, `resuelto`, `cancelado`) e implicados.
    - **Cronología:** agregar hitos confirmados a `<vault>/Mundo/Cronologia.md` con enlace a la crónica y/o arco.
-3. **Respetar estados epistémicos y correcciones:**
+3. **Respetar estados epistémicos, correcciones y contradicciones:**
    - Usar exactamente: `aprobado` (canon), `en-prueba`, `propuesta`, `pendiente`.
-   - Si el usuario corrige un dato previo (nombre, ubicación, ritual, pertenencia), **actualizar todas las fichas afectadas** y dejar una breve nota en el historial de cambios/correcciones de la entidad o crónica correspondiente.
+   - **Corrección explícita:** si el usuario indica que un dato previo es erróneo y da el valor correcto, **actualizar todas las fichas afectadas** y dejar una breve nota en el historial de cambios/correcciones de la entidad o crónica correspondiente.
+   - **Contradicción implícita:** si información nueva choca con un dato registrado sin que el usuario declare una corrección (ver [references/extraction-rules.md](references/extraction-rules.md)), **no asumir ni sobrescribir**; aplicar este protocolo antes de modificar fichas:
+     1. Conservar el insumo ingresado completo (crónica/archivo) sin descartar nada.
+     2. Frenar la actualización del dato en conflicto en las fichas de `Mundo/`.
+     3. Exponer con claridad el dato existente (valor, fuente y estado epistémico) frente al dato nuevo (valor y fuente).
+     4. Preguntar al usuario cómo resolver el conflicto antes de modificar fichas (ej.: corregir canon, mantener el dato previo, marcar como `pendiente`/en disputa o registrar como versión/rumor IC).
    - **No inventar nunca** valores faltantes; marcarlos explícitamente como `pendiente`.
 4. **Actualizar navegación:**
    - Verificar que `<vault>/INDEX.md` enlace las secciones principales (`Cronicas/`, `Mundo/Cronologia.md`, etc.) sin romper enlaces existentes.
